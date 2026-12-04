@@ -1,0 +1,24 @@
+{
+  "name": "adventuregame",
+  "version": "1.0.0",
+  "description": "This game will be a text-based game where the player will be able to make choices that affect the outcome of the game. The player will be able to choose their own path and the story will change based on their decisions.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IM-AI-Coding/AdventureGame.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/IM-AI-Coding/AdventureGame/issues"
+  },
+  "homepage": "https://github.com/IM-AI-Coding/AdventureGame#readme",
+  "dependencies": {
+    "readline-sync": "^1.4.10"
+  }
+}
