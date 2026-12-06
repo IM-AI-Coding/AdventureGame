@@ -31,6 +31,7 @@ let currentLocation = "village";
 let weaponDamage = 0;      // Base weapon damage
 let monsterDefense = 5;    // Monster's defense value
 let healingPotionValue = 30;  // How much health is restored
+let dragonHealth = 100;
 
 // =========================================
 // START Lab: Enhanced Item System
@@ -122,10 +123,11 @@ function showLocation() {
         console.log("The forest is dark and foreboding. You hear strange noises all around you.");
         console.log("\nWhat would you like to do?");
         console.log("1: Return to village");
-        console.log("2: Check status");
-        console.log("3: Use item");
-        console.log("4: Help");
-        console.log("5: Quit game");
+        console.log("2: Battle dragon");
+        console.log("3: Check status");
+        console.log("4: Use item");
+        console.log("5: Help");
+        console.log("6: Quit game");
     }
 }
 
@@ -144,17 +146,34 @@ function hasItemType(type) {
 }
 
 /**
+ * Finds the strongest item of a specified type
+ * @param {string} type The item type to find
+ * @returns {object|null} The matching item with the highest effect, or null
+ */
+function findBestItem(type) {
+    let matchingItems = inventory.filter(item => item.type === type);
+
+    if (matchingItems.length === 0) {
+        return null;
+    }
+
+    return matchingItems.reduce((bestItem, item) => {
+        return item.effect > bestItem.effect ? item : bestItem;
+    });
+}
+
+/**
  * Handles monster battles
  * Checks if player has weapon and manages combat results
  * @returns {boolean} true if player wins, false if they retreat
  */
 function handleCombat() {
-    // Updated to check for item type instead of specific string
-    if (hasItemType("weapon")) {
-        // Find the weapon to get its properties
-        let weapon = inventory.find(item => item.type === "weapon");
+    let weapon = findBestItem("weapon");
+
+    if (weapon) {
+        let damage = Math.max(weapon.effect - monsterDefense, 1);
         console.log("You attack with your " + weapon.name + "!");
-        console.log("You deal " + weapon.effect + " damage!");
+        console.log("You deal " + damage + " damage!");
         console.log("Victory! You found 10 gold!");
         playerGold += 10;
         return true;
@@ -163,6 +182,45 @@ function handleCombat() {
         updateHealth(-20);
         return false;
     }
+}
+
+/**
+ * Handles the dragon encounter using the player's best weapon
+ * @returns {boolean} true if the dragon is defeated
+ */
+function handleDragonBattle() {
+    let weapon = findBestItem("weapon");
+
+    if (!weapon) {
+        console.log("\nThe dragon guards the mountain pass!");
+        console.log("You need a weapon to challenge it.");
+        updateHealth(-30);
+        return false;
+    }
+
+    let potion = findBestItem("potion");
+    if (potion && playerHealth <= 50) {
+        console.log("\nYou use your " + potion.name + " before the battle!");
+        updateHealth(potion.effect);
+        inventory.splice(inventory.indexOf(potion), 1);
+    }
+
+    let damage = Math.max(weapon.effect - 5, 10);
+    dragonHealth -= damage;
+    console.log("\nYou charge at the dragon with your " + weapon.name + "!");
+    console.log("The dragon takes " + damage + " damage. Dragon health: " + dragonHealth);
+
+    if (dragonHealth <= 0) {
+        console.log("\nThe dragon is defeated! The kingdom is safe!");
+        playerGold += 100;
+        console.log("You earned 100 gold!");
+        gameRunning = false;
+        return true;
+    }
+
+    console.log("The dragon strikes back!");
+    updateHealth(-25);
+    return false;
 }
 
 /**
@@ -396,9 +454,10 @@ function move(choiceNum) {
  * @returns {boolean} True if choice is valid
  */
 function isValidChoice(input, max) {
-    if (input === "") return false;
-    let num = parseInt(input);
-    return num >= 1 && num <= max;
+    if (input.trim() === "") return false;
+
+    let num = Number(input);
+    return Number.isInteger(num) && num >= 1 && num <= max;
 }
 
 // ===========================
@@ -431,10 +490,10 @@ while (gameRunning) {
                 throw "Please enter a number!";
             }
 
-            // Convert to number and check if it's a valid number
-            let choiceNum = parseInt(choice);
-            if (isNaN(choiceNum)) {
-                throw "That's not a number! Please enter a number.";
+            // Convert to number and check if it's a valid whole number
+            let choiceNum = Number(choice);
+            if (!Number.isInteger(choiceNum)) {
+                throw "That's not a whole number! Please enter a number.";
             }
 
             // Handle choices based on location
@@ -517,8 +576,8 @@ while (gameRunning) {
                 }
             }
             else if (currentLocation === "forest") {
-                if (choiceNum < 1 || choiceNum > 5) {
-                    throw "Please enter a number between 1 and 5.";
+                if (choiceNum < 1 || choiceNum > 6) {
+                    throw "Please enter a number between 1 and 6.";
                 }
 
                 validChoice = true;
@@ -527,15 +586,18 @@ while (gameRunning) {
                     move(choiceNum);
                 }
                 else if (choiceNum === 2) {
-                    showStatus();
+                    handleDragonBattle();
                 }
                 else if (choiceNum === 3) {
-                    useItem();
+                    showStatus();
                 }
                 else if (choiceNum === 4) {
-                    showHelp();
+                    useItem();
                 }
                 else if (choiceNum === 5) {
+                    showHelp();
+                }
+                else if (choiceNum === 6) {
                     gameRunning = false;
                     console.log("\nThanks for playing!");
                 }
