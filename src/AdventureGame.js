@@ -1,17 +1,3 @@
-/*
-Adventure Game
-This game will be a a text-base adventure game where the player will be able
-to make choices that affect the outcome of the game.
-The player will be able to choose their own path and the story will change
-based on their decisions.
-*/
-
-// Display the game title
-console.log("Welcome to the Adventure Game!");
-// Add a welcome message
-console.log("Prepare yourself for an epic journey!");
-console.log();
-
 // ===========================================
 // The Dragon's Quest - Text Adventure Game
 // A progression-based learning project
@@ -82,6 +68,8 @@ function showStatus() {
     }
 }
 
+
+
 /**
  * Shows the current location's description and available choices
  */
@@ -90,6 +78,8 @@ function showLocation() {
 
     if (currentLocation === "village") {
         console.log("You're in a bustling village. The blacksmith and market are nearby.");
+
+
         console.log("\nWhat would you like to do?");
         console.log("1: Go to blacksmith");
         console.log("2: Go to market");
@@ -98,9 +88,10 @@ function showLocation() {
         console.log("5: Use item");
         console.log("6: Help");
         console.log("7: Quit game");
-    }
-    else if (currentLocation === "blacksmith") {
+    } else if (currentLocation === "blacksmith") {
         console.log("The heat from the forge fills the air. Weapons and armor line the walls.");
+
+
         console.log("\nWhat would you like to do?");
         console.log("1: Buy sword (" + sword.value + " gold)");
         console.log("2: Return to village");
@@ -108,9 +99,10 @@ function showLocation() {
         console.log("4: Use item");
         console.log("5: Help");
         console.log("6: Quit game");
-    }
-    else if (currentLocation === "market") {
+    } else if (currentLocation === "market") {
         console.log("Merchants sell their wares from colorful stalls. A potion seller catches your eye.");
+
+
         console.log("\nWhat would you like to do?");
         console.log("1: Buy potion (" + healthPotion.value + " gold)");
         console.log("2: Return to village");
@@ -118,9 +110,10 @@ function showLocation() {
         console.log("4: Use item");
         console.log("5: Help");
         console.log("6: Quit game");
-    }
-    else if (currentLocation === "forest") {
+    } else if (currentLocation === "forest") {
         console.log("The forest is dark and foreboding. You hear strange noises all around you.");
+
+
         console.log("\nWhat would you like to do?");
         console.log("1: Return to village");
         console.log("2: Battle dragon");
@@ -320,6 +313,8 @@ function buyFromBlacksmith() {
         inventory.push({...sword}); // Create a copy of the sword object
 
         console.log("You bought a " + sword.name + " for " + sword.value + " gold!");
+
+
         console.log("Gold remaining: " + playerGold);
     } else {
         console.log("\nBlacksmith: 'Come back when you have more gold!'");
@@ -338,6 +333,12 @@ function buyFromMarket() {
         inventory.push({...healthPotion}); // Create a copy of the potion object
 
         console.log("You bought a " + healthPotion.name + " for " + healthPotion.value + " gold!");
+
+
+
+
+
+
         console.log("Gold remaining: " + playerGold);
     } else {
         console.log("\nMerchant: 'No gold, no potion!'");
@@ -359,6 +360,8 @@ function showHelp() {
     console.log("- In the village, choose 1-3 to travel to different locations");
     console.log("- In other locations, choose the return option to go back to the village");
 
+
+
     console.log("\nBattle Information:");
     console.log("- You need a weapon to win battles");
     console.log("- Weapons have different damage values");
@@ -369,6 +372,10 @@ function showHelp() {
     console.log("- Health potions restore health based on their effect value");
     console.log("- You can buy potions at the market for " + healthPotion.value + " gold");
     console.log("- You can buy a sword at the blacksmith for " + sword.value + " gold");
+
+
+
+
 
     console.log("\nOther Commands:");
     console.log("- Choose the status option to see your health and gold");
@@ -399,13 +406,11 @@ function move(choiceNum) {
             currentLocation = "blacksmith";
             console.log("\nYou enter the blacksmith's shop.");
             validMove = true;
-        }
-        else if (choiceNum === 2) {
+        }else if (choiceNum === 2) {
             currentLocation = "market";
             console.log("\nYou enter the market.");
             validMove = true;
-        }
-        else if (choiceNum === 3) {
+        }else if (choiceNum === 3) {
             currentLocation = "forest";
             console.log("\nYou venture into the forest...");
             validMove = true;
@@ -416,22 +421,19 @@ function move(choiceNum) {
                 currentLocation = "village";
             }
         }
-    }
-    else if (currentLocation === "blacksmith") {
+    }else if (currentLocation === "blacksmith") {
         if (choiceNum === 2) {
             currentLocation = "village";
             console.log("\nYou return to the village center.");
             validMove = true;
         }
-    }
-    else if (currentLocation === "market") {
+    }else if (currentLocation === "market") {
         if (choiceNum === 2) {
             currentLocation = "village";
             console.log("\nYou return to the village center.");
             validMove = true;
         }
-    }
-    else if (currentLocation === "forest") {
+    }else if (currentLocation === "forest") {
         if (choiceNum === 1) {
             currentLocation = "village";
             console.log("\nYou hurry back to the safety of the village.");
@@ -455,7 +457,6 @@ function move(choiceNum) {
  */
 function isValidChoice(input, max) {
     if (input.trim() === "") return false;
-
     let num = Number(input);
     return Number.isInteger(num) && num >= 1 && num <= max;
 }
@@ -465,6 +466,7 @@ function isValidChoice(input, max) {
 // Controls the flow of the game
 // ===========================
 
+if (require.main === module){
 console.log("=================================");
 console.log("       The Dragon's Quest        ");
 console.log("=================================");
@@ -506,22 +508,17 @@ while (gameRunning) {
 
                 if (choiceNum <= 3) {
                     move(choiceNum);
-                }
-                else if (choiceNum === 4) {
+                }else if (choiceNum === 4) {
                     showStatus();
-                }
-                else if (choiceNum === 5) {
+                }else if (choiceNum === 5) {
                     useItem();
-                }
-                else if (choiceNum === 6) {
+                }else if (choiceNum === 6) {
                     showHelp();
-                }
-                else if (choiceNum === 7) {
+                }else if (choiceNum === 7) {
                     gameRunning = false;
                     console.log("\nThanks for playing!");
                 }
-            }
-            else if (currentLocation === "blacksmith") {
+            }else if (currentLocation === "blacksmith") {
                 if (choiceNum < 1 || choiceNum > 6) {
                     throw "Please enter a number between 1 and 6.";
                 }
@@ -530,25 +527,19 @@ while (gameRunning) {
 
                 if (choiceNum === 1) {
                     buyFromBlacksmith();
-                }
-                else if (choiceNum === 2) {
+                }else if (choiceNum === 2) {
                     move(choiceNum);
-                }
-                else if (choiceNum === 3) {
+                }else if (choiceNum === 3) {
                     showStatus();
-                }
-                else if (choiceNum === 4) {
+                }else if (choiceNum === 4) {
                     useItem();
-                }
-                else if (choiceNum === 5) {
+                }else if (choiceNum === 5) {
                     showHelp();
-                }
-                else if (choiceNum === 6) {
+                }else if (choiceNum === 6) {
                     gameRunning = false;
                     console.log("\nThanks for playing!");
                 }
-            }
-            else if (currentLocation === "market") {
+            }else if (currentLocation === "market") {
                 if (choiceNum < 1 || choiceNum > 6) {
                     throw "Please enter a number between 1 and 6.";
                 }
@@ -557,25 +548,19 @@ while (gameRunning) {
 
                 if (choiceNum === 1) {
                     buyFromMarket();
-                }
-                else if (choiceNum === 2) {
+                }else if (choiceNum === 2) {
                     move(choiceNum);
-                }
-                else if (choiceNum === 3) {
+                }else if (choiceNum === 3) {
                     showStatus();
-                }
-                else if (choiceNum === 4) {
+                }else if (choiceNum === 4) {
                     useItem();
-                }
-                else if (choiceNum === 5) {
+                }else if (choiceNum === 5) {
                     showHelp();
-                }
-                else if (choiceNum === 6) {
+                }else if (choiceNum === 6) {
                     gameRunning = false;
                     console.log("\nThanks for playing!");
                 }
-            }
-            else if (currentLocation === "forest") {
+            }else if (currentLocation === "forest") {
                 if (choiceNum < 1 || choiceNum > 6) {
                     throw "Please enter a number between 1 and 6.";
                 }
@@ -584,25 +569,19 @@ while (gameRunning) {
 
                 if (choiceNum === 1) {
                     move(choiceNum);
-                }
-                else if (choiceNum === 2) {
+                }else if (choiceNum === 2) {
                     handleDragonBattle();
-                }
-                else if (choiceNum === 3) {
+                }else if (choiceNum === 3) {
                     showStatus();
-                }
-                else if (choiceNum === 4) {
+                }else if (choiceNum === 4) {
                     useItem();
-                }
-                else if (choiceNum === 5) {
+                }else if (choiceNum === 5) {
                     showHelp();
-                }
-                else if (choiceNum === 6) {
+                }else if (choiceNum === 6) {
                     gameRunning = false;
                     console.log("\nThanks for playing!");
                 }
             }
-
         } catch (error) {
             console.log("\nError: " + error);
             console.log("Please try again!");
@@ -614,6 +593,7 @@ while (gameRunning) {
         console.log("\nGame Over! Your health reached 0!");
         gameRunning = false;
     }
+}
 }
 
 // =========================================
