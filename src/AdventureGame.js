@@ -141,7 +141,7 @@ function getItemsByType(type) {
 
     let selectedGear = {};
 
-    const gear = availableGears.filter(user => user.type === type);
+    const gear = availableGears.filter(g => g.type === type);
     for (let i = 0; i < gear.length; i++) {
         console.log((i + 1) + ": " + gear[i].name + " (" + gear[i].value + " gold)");
     }
