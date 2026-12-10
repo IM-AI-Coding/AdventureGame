@@ -77,6 +77,12 @@ const ironShield = {
     description: "Reduces damage taken in combat"
 };
 
+const availableGears = [
+    { ...sword },
+    { ...steelSword },
+    { ...woodenShield },
+    { ...ironShield }
+];
 // Create empty inventory array (from previous lab)
 let inventory = [];  // Will now store item objects instead of strings
 
@@ -111,10 +117,7 @@ function showItemsFromBlacksmith() {
     console.log("Available gear types:");
     console.log("1: weapon");
     console.log("2: armor");
-    //console.log("1: " + sword.name + " (" + sword.value + " gold)");
-    //console.log("2: " + steelSword.name + " (" + steelSword.value + " gold)");
-    //console.log("3: " + woodenShield.name + " (" + woodenShield.value + " gold)");
-    //console.log("4: " + ironShield.name + " (" + ironShield.value + " gold)");
+
     let type = readline.question("\nEnter choice (number): ");
     let validType = isValidChoice(type, 2);
     if (validType)
@@ -135,41 +138,25 @@ function getItemsByType(type) {
     console.log("\n=== Blacksmith ===");
     console.log("Available gears:");
 
-    let gear = {};
-    
-    if (type === "weapon") {
-        console.log("1: " + sword.name + " (" + sword.value + " gold)");
-        console.log("2: " + steelSword.name + " (" + steelSword.value + " gold)");
-        let item = readline.question("\nEnter choice (number): ");
-        let validItem = isValidChoice(item, 2);
-        if (validItem)
-        {
-            if (item === "1") {
-                gear = {...sword};
-            }else if (item === "2") {
-                gear = {...steelSword};
-            };
-        } else{
-            console.log("\nInvalid choice! Please enter a valid number.");
-        }
-    } else if (type === "armor") {
-        console.log("1: " + woodenShield.name + " (" + woodenShield.value + " gold)");
-        console.log("2: " + ironShield.name + " (" + ironShield.value + " gold)");
-        let item = readline.question("\nEnter choice (number): ");
-        let validItem = isValidChoice(item, 2);
-        if (validItem)
-        {
-            if (item === "1") {
-                gear = {...woodenShield};
-            }else if (item === "2") {
-                gear = {...ironShield};
-            };
-        } else{
-            console.log("\nInvalid choice! Please enter a valid number.");
-        }
-    }
+    let selectedGear = {};
 
-    buyFromBlacksmith(gear);
+    const gear = availableGears.filter(user => user.type === type);
+    for (let i = 0; i < gear.length; i++) {
+        console.log((i + 1) + ": " + gear[i].name + " (" + gear[i].value + " gold)");
+    }
+    let item = readline.question("\nEnter choice (number): ");
+    let validItem = isValidChoice(item, gear.length);
+
+    item = Number(item);
+    if (validItem)
+    {
+        selectedGear = {...gear[item-1]};
+    } else{
+        console.log("\nInvalid choice! Please enter a valid number.");
+    }
+     
+    console.log("\nSelected gear: " + selectedGear.name + " (" + selectedGear.value + " gold)");
+    buyFromBlacksmith(selectedGear);
 }
 
 /**
