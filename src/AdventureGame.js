@@ -260,19 +260,23 @@ function findBestItem(type) {
  * @returns {boolean} true if player wins, false if they retreat
  */
 function handleCombat(isDragon = false) {
-    let weapon = findBestItem("weapon");
+    if (isDragon){
+        return handleDragonBattle();
+    } else{
+        let weapon = findBestItem("weapon");
 
-    if (weapon) {
-        let damage = Math.max(weapon.effect - monsterDefense, 1);
-        console.log("You attack with your " + weapon.name + "!");
-        console.log("You deal " + damage + " damage!");
-        console.log("Victory! You found 10 gold!");
-        playerGold += 10;
-        return true;
-    } else {
-        console.log("Without a weapon, you must retreat!");
-        updateHealth(-20);
-        return false;
+        if (weapon) {
+            let damage = Math.max(weapon.effect - monsterDefense, 1);
+            console.log("You attack with your " + weapon.name + "!");
+            console.log("You deal " + damage + " damage!");
+            console.log("Victory! You found 10 gold!");
+            playerGold += 10;
+            return true;
+        } else {
+            console.log("Without a weapon, you must retreat!");
+            updateHealth(-20);
+            return false;
+        }
     }
 }
 
@@ -687,7 +691,7 @@ while (gameRunning) {
                 if (choiceNum === 1) {
                     move(choiceNum);
                 }else if (choiceNum === 2) {
-                    handleDragonBattle();
+                    handleCombat(isDragon = true);
                 }else if (choiceNum === 3) {
                     showStatus();
                 }else if (choiceNum === 4) {
