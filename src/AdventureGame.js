@@ -152,10 +152,10 @@ function getItemsByType(type) {
     {
         selectedGear = {...gear[item-1]};
     } else{
-        console.log("\nInvalid choice! Please enter a valid number.");
+        console.log("Invalid choice. Back to the blacksmith with " + playerGold + " gold.");
     }
      
-    console.log("\nSelected gear: " + selectedGear.name + " (" + selectedGear.value + " gold)");
+    //console.log("\nSelected gear: " + selectedGear.name + " (" + selectedGear.value + " gold)");
     buyFromBlacksmith(selectedGear);
 }
 
@@ -627,7 +627,6 @@ while (gameRunning) {
 
                 if (choiceNum === 1) {
                     showItemsFromBlacksmith();
-                    //buyFromBlacksmith();
                 }else if (choiceNum === 2) {
                     move(choiceNum);
                 }else if (choiceNum === 3) {
