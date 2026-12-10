@@ -30,11 +30,11 @@ let currentLocation = "village";
 // Weapon damage (starts at 0 until player buys a sword)
 let weaponDamage = 0;      // Base weapon damage
 let monsterHealth = 20;     // Monster's health
-let monsterDamage = -10;    // Damage dealt by the monster
+let monsterDamage = 10;    // Damage dealt by the monster
 let monsterDefense = 5;    // Monster's defense value
 let healingPotionValue = 30;  // How much health is restored
 let dragonHealth = 50;      // dragon's health
-let dragonDamage = -20;    // Damage dealt by the dragon
+let dragonDamage = 20;    // Damage dealt by the dragon
 
 // =========================================
 // START Lab: Enhanced Item System
@@ -270,9 +270,14 @@ function handleCombat(isDragon = false) {
         let armor = findBestItem("armor");
 
         if (weapon) {
-            let damage = Math.max(weapon.effect - monsterDefense, 1);
+            let damageToMonster = Math.max(weapon.effect - monsterDefense, 1);
             console.log("You attack with your " + weapon.name + "!");
-            console.log("You deal " + damage + " damage!");
+            console.log("You deal " + damageToMonster + " damage!");
+            console.log("The monster strikes back!");
+            console.log("You protect yourself with your " + armor.name + "!");
+            console.log("Your armor absorbs " + armor.effect + " damage!");
+            let damageToPlayer = Math.max(monsterDamage - armor.effect, 1);
+            updateHealth(-damageToPlayer);
             console.log("Victory! You found 10 gold!");
             playerGold += 10;
             return true;
@@ -327,7 +332,10 @@ function handleDragonBattle() {
     }
 
     console.log("The dragon strikes back!");
-    updateHealth(dragonDamage);
+    console.log("You protect yourself with your " + armor.name + "!");
+    let damageToPlayer = Math.max(dragonDamage - armor.effect, 1);
+    console.log("Your armor absorbs " + armor.effect + " damage!");
+    updateHealth(-damageToPlayer);
     return false;
 }
 
