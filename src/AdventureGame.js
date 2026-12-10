@@ -259,7 +259,7 @@ function findBestItem(type) {
  * Checks if player has weapon and manages combat results
  * @returns {boolean} true if player wins, false if they retreat
  */
-function handleCombat() {
+function handleCombat(isDragon = false) {
     let weapon = findBestItem("weapon");
 
     if (weapon) {
