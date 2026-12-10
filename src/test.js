@@ -10,7 +10,7 @@ const readline = require("readline-sync");
 let gameRunning = true;
 let playerName = "";
 let playerHealth = 100;
-let playerGold = 20; // Starting gold
+let playerGold = 200; // Starting gold
 let currentLocation = "village";
 
 // Weapon damage (starts at 0 until player buys a sword)
@@ -37,6 +37,30 @@ const sword = {
   value: 10, // Cost in gold
   effect: 10, // Damage amount
   description: "A sturdy blade for combat",
+};
+
+const steelSword = {
+  name: "Steel Sword",
+  type: "weapon",
+  value: 20, // Cost in gold
+  effect: 20, // Damage amount
+  description: "A sturdy blade for combat",
+};
+
+const woodenShield = {
+  name: "Wooden Shield",
+  type: "armor",
+  value: 8, // Cost in gold
+  effect: 5, // protection amount
+  description: "Reduces damage taken in combat",
+};
+
+const ironShield = {
+  name: "Iron Shield",
+  type: "armor",
+  value: 16, // Cost in gold
+  effect: 10, // protection amount
+  description: "Reduces damage taken in combat",
 };
 
 // Create empty inventory array (from previous lab)
@@ -93,7 +117,7 @@ function showLocation() {
       "The heat from the forge fills the air. Weapons and armor line the walls."
     );
     console.log("\nWhat would you like to do?");
-    console.log("1: Buy sword (" + sword.value + " gold)");
+    console.log("1: Buy item");
     console.log("2: Return to village");
     console.log("3: Check status");
     console.log("4: Use item");
