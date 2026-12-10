@@ -29,11 +29,9 @@ let currentLocation = "village";
 
 // Weapon damage (starts at 0 until player buys a sword)
 let weaponDamage = 0;      // Base weapon damage
-let monsterHealth = 20;     // Monster's health
 let monsterDamage = 10;    // Damage dealt by the monster
 let monsterDefense = 5;    // Monster's defense value
 let healingPotionValue = 30;  // How much health is restored
-let dragonHealth = 50;      // dragon's health
 let dragonDamage = 20;    // Damage dealt by the dragon
 
 // =========================================
@@ -268,18 +266,24 @@ function handleCombat(isDragon = false) {
     } else{
         let weapon = findBestItem("weapon");
         let armor = findBestItem("armor");
+        let monsterHealth = 20;     // Monster's health
 
         if (weapon) {
             let damageToMonster = Math.max(weapon.effect - monsterDefense, 1);
             console.log("You attack with your " + weapon.name + "!");
             console.log("You deal " + damageToMonster + " damage!");
+
+            if (monsterHealth <= 0) {
+                console.log("\nThe monster is defeated! You found 10 gold!");
+                playerGold += 10;
+                return true;
+            }
+
             console.log("The monster strikes back!");
             console.log("You protect yourself with your " + armor.name + "!");
             console.log("Your armor absorbs " + armor.effect + " damage!");
             let damageToPlayer = Math.max(monsterDamage - armor.effect, 1);
             updateHealth(-damageToPlayer);
-            console.log("Victory! You found 10 gold!");
-            playerGold += 10;
             return true;
         } else {
             console.log("Without a weapon, you must retreat!");
@@ -296,6 +300,7 @@ function handleCombat(isDragon = false) {
 function handleDragonBattle() {
     let weapon = findBestItem("weapon");
     let armor = findBestItem("armor");
+    let dragonHealth = 50;      // dragon's health
 
     if (!weapon) {
         console.log("\nThe dragon guards the mountain pass!");
