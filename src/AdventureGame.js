@@ -274,8 +274,10 @@ function handleCombat(isDragon = false) {
             console.log("You deal " + damageToMonster + " damage!");
 
             if (monsterHealth <= 0) {
-                console.log("\nThe monster is defeated! You found 10 gold!");
                 playerGold += 10;
+                console.log("\nThe monster is defeated! You found 10 gold!");
+                console.log("Your health is now: " + playerHealth);
+                console.log("Gold remaining: " + playerGold);
                 return true;
             }
 
@@ -332,6 +334,8 @@ function handleDragonBattle() {
         console.log("\nThe dragon is defeated! The kingdom is safe!");
         playerGold += 100;
         console.log("You earned 100 gold!");
+        console.log("Your health is now: " + playerHealth);
+        console.log("Gold remaining: " + playerGold);
         gameRunning = false;
         return true;
     }
