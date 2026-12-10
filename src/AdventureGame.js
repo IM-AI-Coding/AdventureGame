@@ -29,9 +29,12 @@ let currentLocation = "village";
 
 // Weapon damage (starts at 0 until player buys a sword)
 let weaponDamage = 0;      // Base weapon damage
+let monsterHealth = 20;     // Monster's health
+let monsterDamage = -10;    // Damage dealt by the monster
 let monsterDefense = 5;    // Monster's defense value
 let healingPotionValue = 30;  // How much health is restored
-let dragonHealth = 100;
+let dragonHealth = 50;      // dragon's health
+let dragonDamage = -20;    // Damage dealt by the dragon
 
 // =========================================
 // START Lab: Enhanced Item System
@@ -264,6 +267,7 @@ function handleCombat(isDragon = false) {
         return handleDragonBattle();
     } else{
         let weapon = findBestItem("weapon");
+        let armor = findBestItem("armor");
 
         if (weapon) {
             let damage = Math.max(weapon.effect - monsterDefense, 1);
@@ -286,6 +290,7 @@ function handleCombat(isDragon = false) {
  */
 function handleDragonBattle() {
     let weapon = findBestItem("weapon");
+    let armor = findBestItem("armor");
 
     if (!weapon) {
         console.log("\nThe dragon guards the mountain pass!");
@@ -322,7 +327,7 @@ function handleDragonBattle() {
     }
 
     console.log("The dragon strikes back!");
-    updateHealth(-25);
+    updateHealth(dragonDamage);
     return false;
 }
 
