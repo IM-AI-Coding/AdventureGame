@@ -24,7 +24,7 @@ const readline = require('readline-sync');
 let gameRunning = true;
 let playerName = "";
 let playerHealth = 100;
-let playerGold = 20;  // Starting gold
+let playerGold = 200;  // Starting gold
 let currentLocation = "village";
 
 // Weapon damage (starts at 0 until player buys a sword)
@@ -53,6 +53,30 @@ const sword = {
     description: "A sturdy blade for combat"
 };
 
+const steelSword = {
+    name: "Steel Sword",
+    type: "weapon",
+    value: 20,    // Cost in gold
+    effect: 20,   // Damage amount
+    description: "A sturdy blade for combat"
+};
+
+const woodenShield = {
+    name: "Wooden Shiled",
+    type: "armor",
+    value: 8,    // Cost in gold
+    effect: 5,   // protection amount
+    description: "Reduces damage taken in combat"
+};
+
+const ironShield = {
+    name: "Iron Shiled",
+    type: "armor",
+    value: 16,    // Cost in gold
+    effect: 10,   // protection amount
+    description: "Reduces damage taken in combat"
+};
+
 // Create empty inventory array (from previous lab)
 let inventory = [];  // Will now store item objects instead of strings
 
@@ -77,12 +101,76 @@ function showStatus() {
         console.log("   Nothing in inventory");
     } else {
         inventory.forEach((item, index) => {
-            console.log("   " + (index + 1) + ". " + item.name + " - " + item.description);
+            console.log("   " + (index + 1) + ". " + item.name + " (Effect: " + item.effect + ")" + " - " + item.description);
         });
     }
 }
 
+function showItemsFromBlacksmith() {
+    console.log("\n=== Blacksmith ===");
+    console.log("Available gear types:");
+    console.log("1: weapon");
+    console.log("2: armor");
+    //console.log("1: " + sword.name + " (" + sword.value + " gold)");
+    //console.log("2: " + steelSword.name + " (" + steelSword.value + " gold)");
+    //console.log("3: " + woodenShield.name + " (" + woodenShield.value + " gold)");
+    //console.log("4: " + ironShield.name + " (" + ironShield.value + " gold)");
+    let type = readline.question("\nEnter choice (number): ");
+    let validType = isValidChoice(type, 2);
+    if (validType)
+    {
+        if (type === "1") {
+            type = "weapon";
+        }else if (type === "2") {
+            type = "armor"
+        };
+        getItemsByType(type);
+    } else{
+        console.log("\nInvalid choice! Please enter a valid number.");
+    }
+}
 
+function getItemsByType(type) {
+
+    console.log("\n=== Blacksmith ===");
+    console.log("Available gears:");
+
+    let gear = {};
+    
+    if (type === "weapon") {
+        console.log("1: " + sword.name + " (" + sword.value + " gold)");
+        console.log("2: " + steelSword.name + " (" + steelSword.value + " gold)");
+        let item = readline.question("\nEnter choice (number): ");
+        let validItem = isValidChoice(item, 2);
+        if (validItem)
+        {
+            if (item === "1") {
+                gear = {...sword};
+            }else if (item === "2") {
+                gear = {...steelSword};
+            };
+        } else{
+            console.log("\nInvalid choice! Please enter a valid number.");
+        }
+    } else if (type === "armor") {
+        console.log("1: " + woodenShield.name + " (" + woodenShield.value + " gold)");
+        console.log("2: " + ironShield.name + " (" + ironShield.value + " gold)");
+        let item = readline.question("\nEnter choice (number): ");
+        let validItem = isValidChoice(item, 2);
+        if (validItem)
+        {
+            if (item === "1") {
+                gear = {...woodenShield};
+            }else if (item === "2") {
+                gear = {...ironShield};
+            };
+        } else{
+            console.log("\nInvalid choice! Please enter a valid number.");
+        }
+    }
+
+    buyFromBlacksmith(gear);
+}
 
 /**
  * Shows the current location's description and available choices
@@ -107,7 +195,7 @@ function showLocation() {
 
 
         console.log("\nWhat would you like to do?");
-        console.log("1: Buy sword (" + sword.value + " gold)");
+        console.log("1: Buy item");
         console.log("2: Return to village");
         console.log("3: Check status");
         console.log("4: Use item");
@@ -318,19 +406,30 @@ function checkInventory() {
 /**
  * Handles purchasing items at the blacksmith
  */
-function buyFromBlacksmith() {
-    if (playerGold >= sword.value) {
-        console.log("\nBlacksmith: 'A fine blade for a brave adventurer!'");
-        playerGold -= sword.value;
+function buyFromBlacksmith(gear) {
+    if (playerGold >= gear.value) {
+        if (gear.type === "sword") {
+            console.log("\nBlacksmith: 'A fine blade for a brave adventurer!'");
+        } else if (gear.type === "shield") {
+            console.log("\nBlacksmith: 'This shield will protect you in battle!'");
+        }
 
-        // Add sword object to inventory instead of just the name
-        inventory.push({...sword}); // Create a copy of the sword object
+        let confirm = readline.question("Do you want to buy the " + gear.name + " for " + gear.value + " gold? (yes/no): ");
+        if (confirm.toLowerCase() === "yes") {
+            playerGold -= gear.value;
 
-        console.log("You bought a " + sword.name + " for " + sword.value + " gold!");
+            // Add sword object to inventory instead of just the name
+            inventory.push({...gear}); // Create a copy of the sword object
 
-
-        console.log("Gold remaining: " + playerGold);
-    } else {
+            console.log("You bought a " + gear.name + " for " + gear.value + " gold!");
+            console.log("Gold remaining: " + playerGold);
+        } else if (confirm.toLowerCase() === "no") {
+            console.log("Back to the blacksmith with " + playerGold + " gold.");
+        } else {
+            console.log("Invalid response. Back to the blacksmith with " + playerGold + " gold.");
+        }
+    }
+    else {
         console.log("\nBlacksmith: 'Come back when you have more gold!'");
     }
 }
@@ -540,7 +639,8 @@ while (gameRunning) {
                 validChoice = true;
 
                 if (choiceNum === 1) {
-                    buyFromBlacksmith();
+                    showItemsFromBlacksmith();
+                    //buyFromBlacksmith();
                 }else if (choiceNum === 2) {
                     move(choiceNum);
                 }else if (choiceNum === 3) {
