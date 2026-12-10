@@ -62,7 +62,7 @@ const steelSword = {
 };
 
 const woodenShield = {
-    name: "Wooden Shiled",
+    name: "Wooden Shield",
     type: "armor",
     value: 8,    // Cost in gold
     effect: 5,   // protection amount
@@ -70,7 +70,7 @@ const woodenShield = {
 };
 
 const ironShield = {
-    name: "Iron Shiled",
+    name: "Iron Shield",
     type: "armor",
     value: 16,    // Cost in gold
     effect: 10,   // protection amount
