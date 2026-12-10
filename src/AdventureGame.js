@@ -228,6 +228,16 @@ function hasItemType(type) {
 }
 
 /**
+ * Checks if the player has equipment suitable for fighting the dragon
+ * @returns {boolean} true if the player has a steel sword and armor
+ */
+function hasGoodEquipment() {
+    let weapon = findBestItem("weapon");
+    let hasBestSword = inventory.some(item => item.name === weapon.name);
+    return hasBestSword && hasItemType("armor");
+}
+
+/**
  * Finds the strongest item of a specified type
  * @param {string} type The item type to find
  * @returns {object|null} The matching item with the highest effect, or null
@@ -277,6 +287,13 @@ function handleDragonBattle() {
         console.log("\nThe dragon guards the mountain pass!");
         console.log("You need a weapon to challenge it.");
         updateHealth(-30);
+        return false;
+    }
+
+    if (hasGoodEquipment()) {
+        console.log("\nYou have the right equipment for this battle!");
+    }else {
+        console.log("\nYou have a weapon, but your equipment is not optimal for this battle.");
         return false;
     }
 
