@@ -240,9 +240,8 @@ function hasItemType(type) {
  * @returns {boolean} true if the player has a steel sword and armor
  */
 function hasGoodEquipment() {
-    let weapon = getBestItem("weapon");
-    let hasBestSword = inventory.some(item => item.name === weapon.name);
-    return hasBestSword && hasItemType("armor");
+    let hasSteelSword = inventory.some(item => item.name === "Steel Sword");
+    return hasSteelSword && hasItemType("armor");
 }
 
 /**
