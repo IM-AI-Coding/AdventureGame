@@ -33,6 +33,7 @@ let monsterDamage = 10;    // Damage dealt by the monster
 let monsterDefense = 5;    // Monster's defense value
 let healingPotionValue = 30;  // How much health is restored
 let dragonDamage = 20;    // Damage dealt by the dragon
+let dragonHealth = 50;      // dragon's health
 
 // =========================================
 // START Lab: Enhanced Item System
@@ -266,7 +267,7 @@ function handleCombat(isDragon = false) {
     } else{
         let weapon = findBestItem("weapon");
         let armor = findBestItem("armor");
-        let monsterHealth = 20;     // Monster's health
+        let monsterHealth = 5;     // Monster's health
 
         if (weapon) {
             let damageToMonster = Math.max(weapon.effect - monsterDefense, 1);
@@ -302,7 +303,6 @@ function handleCombat(isDragon = false) {
 function handleDragonBattle() {
     let weapon = findBestItem("weapon");
     let armor = findBestItem("armor");
-    let dragonHealth = 50;      // dragon's health
 
     if (!weapon) {
         console.log("\nThe dragon guards the mountain pass!");
