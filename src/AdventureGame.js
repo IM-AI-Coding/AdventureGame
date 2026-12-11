@@ -234,7 +234,7 @@ function hasItemType(type) {
  * @returns {boolean} true if the player has a steel sword and armor
  */
 function hasGoodEquipment() {
-    let weapon = findBestItem("weapon");
+    let weapon = getBestItem("weapon");
     let hasBestSword = inventory.some(item => item.name === weapon.name);
     return hasBestSword && hasItemType("armor");
 }
@@ -244,7 +244,7 @@ function hasGoodEquipment() {
  * @param {string} type The item type to find
  * @returns {object|null} The matching item with the highest effect, or null
  */
-function findBestItem(type) {
+function getBestItem(type) {
     let matchingItems = inventory.filter(item => item.type === type);
 
     if (matchingItems.length === 0) {
@@ -265,8 +265,8 @@ function handleCombat(isDragon = false) {
     if (isDragon){
         return handleDragonBattle();
     } else{
-        let weapon = findBestItem("weapon");
-        let armor = findBestItem("armor");
+        let weapon = getBestItem("weapon");
+        let armor = getBestItem("armor");
         let monsterHealth = 5;     // Monster's health
 
         if (weapon) {
@@ -306,8 +306,8 @@ function handleCombat(isDragon = false) {
  * @returns {boolean} true if the dragon is defeated
  */
 function handleDragonBattle() {
-    let weapon = findBestItem("weapon");
-    let armor = findBestItem("armor");
+    let weapon = getBestItem("weapon");
+    let armor = getBestItem("armor");
 
     if (!weapon) {
         console.log("\nThe dragon guards the mountain pass!");
@@ -323,7 +323,7 @@ function handleDragonBattle() {
         return false;
     }
 
-    let potion = findBestItem("potion");
+    let potion = getBestItem("potion");
     if (potion && playerHealth <= 50) {
         console.log("\nYou use your " + potion.name + " before the battle!");
         updateHealth(potion.effect);
