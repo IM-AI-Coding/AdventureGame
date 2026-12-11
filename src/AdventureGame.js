@@ -271,6 +271,7 @@ function handleCombat(isDragon = false) {
 
         if (weapon) {
             let damageToMonster = Math.max(weapon.effect - monsterDefense, 1);
+            monsterHealth -= damageToMonster;
             console.log("You attack with your " + weapon.name + "!");
             console.log("You deal " + damageToMonster + " damage!");
 
@@ -283,9 +284,13 @@ function handleCombat(isDragon = false) {
             }
 
             console.log("The monster strikes back!");
-            console.log("You protect yourself with your " + armor.name + "!");
-            console.log("Your armor absorbs " + armor.effect + " damage!");
-            let damageToPlayer = Math.max(monsterDamage - armor.effect, 1);
+            if (armor === null) {
+                console.log("You have no armor to protect yourself!");
+            } else {
+                console.log("You protect yourself with your " + armor.name + "!");
+                console.log("Your armor absorbs " + armor.effect + " damage!");
+            }
+            let damageToPlayer = Math.max(monsterDamage - (armor ? armor.effect : 0), 1);
             updateHealth(-damageToPlayer);
             return true;
         } else {
