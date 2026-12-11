@@ -85,6 +85,11 @@ const availableGears = [
     { ...woodenShield },
     { ...ironShield }
 ];
+
+function getItemsByType(type) {
+  return inventory.filter(item => item.type === type);
+}
+
 // Create empty inventory array (from previous lab)
 let inventory = [];  // Will now store item objects instead of strings
 
@@ -129,13 +134,13 @@ function showItemsFromBlacksmith() {
         }else if (type === "2") {
             type = "armor"
         };
-        getItemsByType(type);
+        getBlacksmithGear(type);
     } else{
         console.log("\nInvalid choice! Please enter a valid number.");
     }
 }
 
-function getItemsByType(type) {
+function getBlacksmithGear(type) {
 
     console.log("\n=== Blacksmith ===");
     console.log("Available gears:");
@@ -155,6 +160,7 @@ function getItemsByType(type) {
         selectedGear = {...gear[item-1]};
     } else{
         console.log("Invalid choice. Back to the blacksmith with " + playerGold + " gold.");
+        return;
     }
      
     //console.log("\nSelected gear: " + selectedGear.name + " (" + selectedGear.value + " gold)");
@@ -244,8 +250,8 @@ function hasGoodEquipment() {
  * @param {string} type The item type to find
  * @returns {object|null} The matching item with the highest effect, or null
  */
-function getBestItem(type) {
-    let matchingItems = inventory.filter(item => item.type === type);
+function getBestItem(type) {  
+    let matchingItems = getItemsByType(type);;
 
     if (matchingItems.length === 0) {
         return null;
@@ -262,95 +268,81 @@ function getBestItem(type) {
  * @returns {boolean} true if player wins, false if they retreat
  */
 function handleCombat(isDragon = false) {
-    if (isDragon){
-        return handleDragonBattle();
-    } else{
-        let weapon = getBestItem("weapon");
-        let armor = getBestItem("armor");
-        let monsterHealth = 5;     // Monster's health
+  let weapon = getBestItem("weapon");
+  let armor = getBestItem("armor");
 
-        if (weapon) {
-            let damageToMonster = Math.max(weapon.effect - monsterDefense, 1);
-            monsterHealth -= damageToMonster;
-            console.log("You attack with your " + weapon.name + "!");
-            console.log("You deal " + damageToMonster + " damage!");
+  // 1. Check if player has a weapon
+  if (!weapon) {
+    console.log("Without a weapon, you must retreat!");
+    updateHealth(-20);
+    return false;
+  }
 
-            if (monsterHealth <= 0) {
-                playerGold += 10;
-                console.log("\nThe monster is defeated! You found 10 gold!");
-                console.log("Your health is now: " + playerHealth);
-                console.log("Gold remaining: " + playerGold);
-                return true;
-            }
-
-            console.log("The monster strikes back!");
-            if (armor === null) {
-                console.log("You have no armor to protect yourself!");
-            } else {
-                console.log("You protect yourself with your " + armor.name + "!");
-                console.log("Your armor absorbs " + armor.effect + " damage!");
-            }
-            let damageToPlayer = Math.max(monsterDamage - (armor ? armor.effect : 0), 1);
-            updateHealth(-damageToPlayer);
-            return true;
-        } else {
-            console.log("Without a weapon, you must retreat!");
-            updateHealth(-20);
-            return false;
-        }
+  // 2. Dragon equipment requirement check
+  if (isDragon) {
+    if (!hasGoodEquipment()) {
+      console.log("\nThe dragon is too powerful! You need a Steel Sword and armor to face it.");
+      updateHealth(-30);
+      return false;
     }
-}
+    console.log("\nYou have the right equipment to face the dragon!");
+  }
 
-/**
- * Handles the dragon encounter using the player's best weapon
- * @returns {boolean} true if the dragon is defeated
- */
-function handleDragonBattle() {
-    let weapon = getBestItem("weapon");
-    let armor = getBestItem("armor");
+  // 3. Set enemy stats based on battle type
+  let enemyName = isDragon ? "Dragon" : "Monster";
+  let enemyHealth = isDragon ? 50 : 20;
+  let enemyDamage = isDragon ? 20 : 10;
 
-    if (!weapon) {
-        console.log("\nThe dragon guards the mountain pass!");
-        console.log("You need a weapon to challenge it.");
-        updateHealth(-30);
-        return false;
-    }
+  console.log("\nA " + enemyName + " appears! (Health: " + enemyHealth + ")");
+  console.log("You equip your " + weapon.name + " (Damage: " + weapon.effect + ").");
+  if (armor) {
+    console.log("You equip your " + armor.name + " (Protection: " + armor.effect + ").");
+  } else {
+    console.log("You have no armor equipped!");
+  }
 
-    if (hasGoodEquipment()) {
-        console.log("\nYou have the right equipment for this battle!");
-    }else {
-        console.log("\nYou have a weapon, but your equipment is not optimal for this battle.");
-        return false;
-    }
+  // 4. Battle loop: runs until either the enemy or the player reaches 0 health
+  while (enemyHealth > 0 && playerHealth > 0) {
+    // Player attacks
+    enemyHealth -= weapon.effect;
+    console.log("\nYou attack the " + enemyName + " with your " + weapon.name + " for " + weapon.effect + " damage!");
+    console.log(enemyName + " health remaining: " + Math.max(0, enemyHealth));
 
-    let potion = getBestItem("potion");
-    if (potion && playerHealth <= 50) {
-        console.log("\nYou use your " + potion.name + " before the battle!");
-        updateHealth(potion.effect);
-        inventory.splice(inventory.indexOf(potion), 1);
-    }
-
-    let damage = Math.max(weapon.effect - 5, 10);
-    dragonHealth -= damage;
-    console.log("\nYou charge at the dragon with your " + weapon.name + "!");
-    console.log("The dragon takes " + damage + " damage. Dragon health: " + dragonHealth);
-
-    if (dragonHealth <= 0) {
-        console.log("\nThe dragon is defeated! The kingdom is safe!");
+    // Check if enemy is defeated
+    if (enemyHealth <= 0) {
+      if (isDragon) {
+        console.log("\n🎉 VICTORY! The dragon is defeated! The kingdom is safe!");
         playerGold += 100;
         console.log("You earned 100 gold!");
-        console.log("Your health is now: " + playerHealth);
-        console.log("Gold remaining: " + playerGold);
+        showStatus();
         gameRunning = false;
-        return true;
+      } else {
+        console.log("\nThe monster is defeated! You found 10 gold!");
+        playerGold += 10;
+        console.log("Gold remaining: " + playerGold);
+      }
+      return true;
     }
 
-    console.log("The dragon strikes back!");
-    console.log("You protect yourself with your " + armor.name + "!");
-    let damageToPlayer = Math.max(dragonDamage - armor.effect, 1);
-    console.log("Your armor absorbs " + armor.effect + " damage!");
+    // Enemy attacks back
+    console.log("The " + enemyName + " strikes back!");
+    let armorEffect = armor ? armor.effect : 0;
+    let damageToPlayer = Math.max(1, enemyDamage - armorEffect);
+
+    if (armor) {
+      console.log("Your " + armor.name + " absorbs " + armorEffect + " damage!");
+    }
     updateHealth(-damageToPlayer);
-    return false;
+
+    // Check if player was defeated
+    if (playerHealth <= 0) {
+      console.log("\nYou have been defeated by the " + enemyName + "!");
+      gameRunning = false;
+      return false;
+    }
+  }
+
+  return false;
 }
 
 /**
@@ -441,11 +433,11 @@ function checkInventory() {
 /**
  * Handles purchasing items at the blacksmith
  */
-function buyFromBlacksmith(gear) {
+function buyFromBlacksmith(gear = sword) {
     if (playerGold >= gear.value) {
-        if (gear.type === "sword") {
+        if (gear.type === "weapon") {
             console.log("\nBlacksmith: 'A fine blade for a brave adventurer!'");
-        } else if (gear.type === "shield") {
+        } else if (gear.type === "armor") {
             console.log("\nBlacksmith: 'This shield will protect you in battle!'");
         }
 
@@ -604,8 +596,10 @@ function move(choiceNum) {
  * @returns {boolean} True if choice is valid
  */
 function isValidChoice(input, max) {
-    if (input.trim() === "") return false;
-    let num = Number(input);
+    if (input === null || input === undefined) return false;
+    let str = String(input).trim();
+    if (str === "") return false;
+    let num = Number(str);
     return Number.isInteger(num) && num >= 1 && num <= max;
 }
 
@@ -718,7 +712,7 @@ while (gameRunning) {
                 if (choiceNum === 1) {
                     move(choiceNum);
                 }else if (choiceNum === 2) {
-                    handleCombat(isDragon = true);
+                    handleCombat(true);
                 }else if (choiceNum === 3) {
                     showStatus();
                 }else if (choiceNum === 4) {
